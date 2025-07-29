@@ -4,3 +4,4 @@ import './flows/register-fisherfolk';
 import './flows/submit-inspection';
 import './flows/generate-inspection-report';
 import './flows/login-fisherfolk';
+import './flows/register-system-user';

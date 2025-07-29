@@ -123,7 +123,7 @@ export default function LoginPage() {
               </Button>
                <p className="text-center text-sm text-muted-foreground">
                 Don&apos;t have an account?{" "}
-                <Link href="/register" className="font-semibold text-primary hover:underline">
+                <Link href="/system-register" className="font-semibold text-primary hover:underline">
                   Register here
                 </Link>
               </p>
