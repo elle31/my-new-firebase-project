@@ -1,4 +1,5 @@
 
+'use client';
 import { Badge } from "@/components/ui/badge"
 import {
   Card,
@@ -24,7 +25,10 @@ import {
   Search,
   ShieldX,
   Ship,
+  UserPlus,
 } from "lucide-react"
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const inspectionSchedules = [
@@ -91,7 +95,7 @@ export default function Home() {
     <div className="flex min-h-screen w-full flex-col bg-background">
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
-          <div>
+          <div className="flex-1">
             <h1 className="text-3xl font-bold tracking-tight font-headline text-primary">
               Maritime Insights Hub
             </h1>
@@ -99,13 +103,21 @@ export default function Home() {
               Your central dashboard for maritime operations.
             </p>
           </div>
-          <div className="relative mt-4 sm:mt-0 w-full sm:w-auto">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search vessels, gear, owners..."
-              className="w-full rounded-lg bg-card pl-8 md:w-[200px] lg:w-[320px]"
-            />
+          <div className="flex items-center gap-2 mt-4 sm:mt-0">
+            <div className="relative w-full sm:w-auto">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search vessels, gear, owners..."
+                className="w-full rounded-lg bg-card pl-8 md:w-[200px] lg:w-[320px]"
+              />
+            </div>
+            <Link href="/register" passHref>
+              <Button>
+                <UserPlus className="mr-2 h-4 w-4" />
+                Register Fisherfolk
+              </Button>
+            </Link>
           </div>
         </header>
         <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">

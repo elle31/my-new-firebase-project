@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useRouter } from "next/navigation";
 
 const formSchema = z
   .object({
@@ -49,7 +50,8 @@ const formSchema = z
   });
 
 export default function RegisterPage() {
-    const { toast } = useToast();
+  const { toast } = useToast();
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -69,6 +71,7 @@ export default function RegisterPage() {
       description: "Your registration has been successfully submitted for review.",
     });
     form.reset();
+    router.push('/');
   }
 
   return (
