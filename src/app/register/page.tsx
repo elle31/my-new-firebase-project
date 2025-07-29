@@ -31,6 +31,8 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
+import { registerFisherfolk } from "@/ai/flows/register-fisherfolk";
+import { useState } from "react";
 
 const formSchema = z
   .object({
@@ -52,6 +54,8 @@ const formSchema = z
 export default function RegisterPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -64,14 +68,27 @@ export default function RegisterPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Registration Submitted",
-      description: "Your registration has been successfully submitted for review.",
-    });
-    form.reset();
-    router.push('/');
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      const result = await registerFisherfolk(values);
+      console.log(result);
+      toast({
+        title: "Registration Submitted",
+        description: result.message,
+      });
+      form.reset();
+      router.push('/');
+    } catch (error) {
+      console.error("Registration failed:", error);
+      toast({
+        title: "Registration Failed",
+        description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -207,8 +224,8 @@ export default function RegisterPage() {
                 )}
               />
               </div>
-              <Button type="submit" className="w-full">
-                Register
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? 'Submitting...' : 'Register'}
               </Button>
             </form>
           </Form>
