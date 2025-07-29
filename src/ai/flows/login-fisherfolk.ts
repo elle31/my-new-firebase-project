@@ -36,13 +36,6 @@ const loginFlow = ai.defineFlow(
     // For now, we will just simulate a successful login.
     console.log('Logging in fisherfolk:', input.email);
 
-    if (input.password === 'password') {
-         return {
-            success: true,
-            message: `Welcome back! You have been successfully logged in.`,
-        };
-    }
-
     return {
       success: true,
       message: `Welcome back! You have been successfully logged in.`,
