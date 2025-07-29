@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const RegisterFisherfolkInputSchema = z.object({
+const RegisterFisherfolkInputSchema = z.object({
   fullName: z.string().describe('The full name of the fisherfolk.'),
   email: z.string().email().describe('The email address of the fisherfolk.'),
   password: z.string().describe('The password for the account.'),
@@ -22,7 +22,7 @@ export const RegisterFisherfolkInputSchema = z.object({
 
 export type RegisterFisherfolkInput = z.infer<typeof RegisterFisherfolkInputSchema>;
 
-export const RegisterFisherfolkOutputSchema = z.object({
+const RegisterFisherfolkOutputSchema = z.object({
   success: z.boolean().describe('Whether the registration was successful.'),
   message: z.string().describe('A message detailing the result of the registration.'),
 });
