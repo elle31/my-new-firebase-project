@@ -33,6 +33,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { registerFisherfolk } from "@/ai/flows/register-fisherfolk";
 import { useState } from "react";
+import Link from "next/link";
 
 const formSchema = z
   .object({
@@ -78,7 +79,7 @@ export default function RegisterPage() {
         description: result.message,
       });
       form.reset();
-      router.push('/');
+      router.push('/login');
     } catch (error) {
       console.error("Registration failed:", error);
       toast({
@@ -227,6 +228,12 @@ export default function RegisterPage() {
               <Button type="submit" className="w-full" disabled={isSubmitting}>
                 {isSubmitting ? 'Submitting...' : 'Register'}
               </Button>
+               <p className="text-center text-sm text-muted-foreground">
+                Already have an account?{" "}
+                <Link href="/login" className="font-semibold text-primary hover:underline">
+                  Login here
+                </Link>
+              </p>
             </form>
           </Form>
         </CardContent>

@@ -22,6 +22,7 @@ import {
   ClipboardCheck,
   FileText,
   FileWarning,
+  LogIn,
   Search,
   ShieldX,
   Ship,
@@ -112,16 +113,16 @@ export default function Home() {
                 className="w-full rounded-lg bg-card pl-8 md:w-[200px] lg:w-[320px]"
               />
             </div>
-            <Link href="/inspection" passHref>
+             <Link href="/login" passHref>
               <Button variant="outline">
-                <ClipboardCheck className="mr-2 h-4 w-4" />
-                New Inspection
+                <LogIn className="mr-2 h-4 w-4" />
+                Login
               </Button>
             </Link>
             <Link href="/register" passHref>
               <Button>
                 <UserPlus className="mr-2 h-4 w-4" />
-                Register Fisherfolk
+                Register
               </Button>
             </Link>
           </div>
@@ -246,6 +247,14 @@ export default function Home() {
               ))}
             </CardContent>
           </Card>
+        </div>
+        <div className="flex justify-center mt-4">
+          <Link href="/inspection" passHref>
+              <Button>
+                <ClipboardCheck className="mr-2 h-4 w-4" />
+                Submit New Inspection
+              </Button>
+            </Link>
         </div>
       </main>
     </div>
