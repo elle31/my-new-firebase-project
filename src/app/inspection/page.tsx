@@ -34,6 +34,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { submitInspection } from "@/ai/flows/submit-inspection";
 import { Textarea } from "@/components/ui/textarea";
+import { generateInspectionReport } from "@/ai/flows/generate-inspection-report";
+import { Wand2 } from "lucide-react";
 
 const formSchema = z.object({
     vesselIdentifier: z.string().min(2, "Vessel/Gear ID is required."),
@@ -51,6 +53,7 @@ export default function InspectionPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,6 +64,31 @@ export default function InspectionPage() {
       notes: "",
     },
   });
+
+  async function handleGenerate() {
+    setIsGenerating(true);
+    try {
+      const result = await generateInspectionReport();
+      form.reset({
+        ...form.getValues(), // keep existing values
+        ...result, // overwrite with generated values
+        inspectionDate: new Date().toISOString().split("T")[0],
+      });
+      toast({
+        title: "Report Generated",
+        description: "The inspection report has been auto-filled.",
+      });
+    } catch (error) {
+       console.error("Report generation failed:", error);
+      toast({
+        title: "Generation Failed",
+        description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGenerating(false);
+    }
+  }
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
@@ -171,7 +199,7 @@ export default function InspectionPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Inspection Status</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select inspection status" />
@@ -190,10 +218,15 @@ export default function InspectionPage() {
                   </FormItem>
                 )}
               />
-
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? 'Submitting...' : 'Submit Inspection Report'}
-              </Button>
+              <div className="flex flex-col-reverse sm:flex-row gap-2">
+                <Button variant="outline" type="button" onClick={handleGenerate} disabled={isGenerating || isSubmitting} className="w-full sm:w-auto">
+                    <Wand2 className="mr-2 h-4 w-4" />
+                    {isGenerating ? 'Generating...' : 'Auto-generate'}
+                </Button>
+                <Button type="submit" className="w-full" disabled={isSubmitting || isGenerating}>
+                    {isSubmitting ? 'Submitting...' : 'Submit Inspection Report'}
+                </Button>
+              </div>
             </form>
           </Form>
         </CardContent>
