@@ -112,6 +112,12 @@ export default function Home() {
                 className="w-full rounded-lg bg-card pl-8 md:w-[200px] lg:w-[320px]"
               />
             </div>
+            <Link href="/inspection" passHref>
+              <Button variant="outline">
+                <ClipboardCheck className="mr-2 h-4 w-4" />
+                New Inspection
+              </Button>
+            </Link>
             <Link href="/register" passHref>
               <Button>
                 <UserPlus className="mr-2 h-4 w-4" />
