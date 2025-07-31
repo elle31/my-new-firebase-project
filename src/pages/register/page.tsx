@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import { registerFisherfolk } from "@/ai/flows/register-fisherfolk";
 import { useState } from "react";
 import Link from "next/link";
