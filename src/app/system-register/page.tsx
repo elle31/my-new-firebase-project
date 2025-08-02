@@ -58,13 +58,20 @@ export default function SystemRegisterPage() {
     setIsSubmitting(true);
     try {
       const result = await registerSystemUser(values);
-      console.log(result);
-      toast({
-        title: "Registration Submitted",
-        description: result.message,
-      });
-      form.reset();
-      router.push('/login');
+      if (result.success) {
+        toast({
+            title: "Registration Submitted",
+            description: result.message,
+        });
+        form.reset();
+        router.push('/login');
+      } else {
+        toast({
+            title: "Registration Failed",
+            description: result.message,
+            variant: "destructive",
+        });
+      }
     } catch (error) {
       console.error("Registration failed:", error);
       toast({

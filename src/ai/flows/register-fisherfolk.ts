@@ -8,8 +8,7 @@
  * - RegisterFisherfolkOutput - The return type for the registerFisherfolk function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const RegisterFisherfolkInputSchema = z.object({
   fullName: z.string().describe('The full name of the fisherfolk.'),
@@ -29,13 +28,10 @@ const RegisterFisherfolkOutputSchema = z.object({
 
 export type RegisterFisherfolkOutput = z.infer<typeof RegisterFisherfolkOutputSchema>;
 
-const registrationFlow = ai.defineFlow(
-  {
-    name: 'registerFisherfolkFlow',
-    inputSchema: RegisterFisherfolkInputSchema,
-    outputSchema: RegisterFisherfolkOutputSchema,
-  },
-  async (input) => {
+
+export async function registerFisherfolk(
+  input: RegisterFisherfolkInput
+): Promise<RegisterFisherfolkOutput> {
     // In a real application, you would save the user to a database here.
     // For now, we will just simulate a successful registration.
     console.log('Registering fisherfolk:', input.fullName);
@@ -44,11 +40,4 @@ const registrationFlow = ai.defineFlow(
       success: true,
       message: `Thank you for registering, ${input.fullName}! Your registration has been submitted for review.`,
     };
-  }
-);
-
-export async function registerFisherfolk(
-  input: RegisterFisherfolkInput
-): Promise<RegisterFisherfolkOutput> {
-  return registrationFlow(input);
 }

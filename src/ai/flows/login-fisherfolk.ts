@@ -8,8 +8,7 @@
  * - LoginFisherfolkOutput - The return type for the loginFisherfolk function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const LoginFisherfolkInputSchema = z.object({
   email: z.string().email().describe('The email address of the fisherfolk.'),
@@ -25,13 +24,10 @@ const LoginFisherfolkOutputSchema = z.object({
 
 export type LoginFisherfolkOutput = z.infer<typeof LoginFisherfolkOutputSchema>;
 
-const loginFlow = ai.defineFlow(
-  {
-    name: 'loginFisherfolkFlow',
-    inputSchema: LoginFisherfolkInputSchema,
-    outputSchema: LoginFisherfolkOutputSchema,
-  },
-  async (input) => {
+
+export async function loginFisherfolk(
+  input: LoginFisherfolkInput
+): Promise<LoginFisherfolkOutput> {
     // In a real application, you would verify the credentials against a database.
     // For now, we will just simulate a successful login.
     console.log('Logging in fisherfolk:', input.email);
@@ -40,11 +36,4 @@ const loginFlow = ai.defineFlow(
       success: true,
       message: `Welcome back! You have been successfully logged in.`,
     };
-  }
-);
-
-export async function loginFisherfolk(
-  input: LoginFisherfolkInput
-): Promise<LoginFisherfolkOutput> {
-  return loginFlow(input);
 }

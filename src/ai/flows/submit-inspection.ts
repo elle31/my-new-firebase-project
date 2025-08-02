@@ -8,8 +8,7 @@
  * - SubmitInspectionOutput - The return type for the submitInspection function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const SubmitInspectionInputSchema = z.object({
   vesselIdentifier: z.string().describe('The ID of the vessel or gear inspected.'),
@@ -28,13 +27,9 @@ const SubmitInspectionOutputSchema = z.object({
 
 export type SubmitInspectionOutput = z.infer<typeof SubmitInspectionOutputSchema>;
 
-const inspectionFlow = ai.defineFlow(
-  {
-    name: 'submitInspectionFlow',
-    inputSchema: SubmitInspectionInputSchema,
-    outputSchema: SubmitInspectionOutputSchema,
-  },
-  async (input) => {
+export async function submitInspection(
+  input: SubmitInspectionInput
+): Promise<SubmitInspectionOutput> {
     // In a real application, you would save the inspection to a database here.
     console.log('Submitting inspection for:', input.vesselIdentifier);
 
@@ -42,11 +37,4 @@ const inspectionFlow = ai.defineFlow(
       success: true,
       message: `Inspection report for ${input.vesselIdentifier} has been successfully submitted.`,
     };
-  }
-);
-
-export async function submitInspection(
-  input: SubmitInspectionInput
-): Promise<SubmitInspectionOutput> {
-  return inspectionFlow(input);
 }

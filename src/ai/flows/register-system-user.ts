@@ -8,8 +8,7 @@
  * - RegisterSystemUserOutput - The return type for the registerSystemUser function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 
 const RegisterSystemUserInputSchema = z.object({
   fullName: z.string().describe('The full name of the system user.'),
@@ -26,13 +25,9 @@ const RegisterSystemUserOutputSchema = z.object({
 
 export type RegisterSystemUserOutput = z.infer<typeof RegisterSystemUserOutputSchema>;
 
-const registrationFlow = ai.defineFlow(
-  {
-    name: 'registerSystemUserFlow',
-    inputSchema: RegisterSystemUserInputSchema,
-    outputSchema: RegisterSystemUserOutputSchema,
-  },
-  async (input) => {
+export async function registerSystemUser(
+  input: RegisterSystemUserInput
+): Promise<RegisterSystemUserOutput> {
     // In a real application, you would save the user to a database here.
     // For now, we will just simulate a successful registration.
     console.log('Registering system user:', input.fullName);
@@ -41,11 +36,4 @@ const registrationFlow = ai.defineFlow(
       success: true,
       message: `Thank you for registering, ${input.fullName}! Your administrator account has been created.`,
     };
-  }
-);
-
-export async function registerSystemUser(
-  input: RegisterSystemUserInput
-): Promise<RegisterSystemUserOutput> {
-  return registrationFlow(input);
 }

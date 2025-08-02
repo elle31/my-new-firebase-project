@@ -7,8 +7,10 @@
  * - GenerateInspectionReportOutput - The return type for the generateInspectionReport function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { GoogleGenerativeAI } from "@google/generative-ai";
+import { z } from 'zod';
+
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 const GenerateInspectionReportOutputSchema = z.object({
   vesselIdentifier: z.string().describe('A fictional but realistic vessel name or gear ID (e.g., MV Starfish or GEAR-456).'),
@@ -19,26 +21,23 @@ const GenerateInspectionReportOutputSchema = z.object({
 
 export type GenerateInspectionReportOutput = z.infer<typeof GenerateInspectionReportOutputSchema>;
 
-const generationFlow = ai.defineFlow(
-  {
-    name: 'generateInspectionReportFlow',
-    outputSchema: GenerateInspectionReportOutputSchema,
-  },
-  async () => {
-    const prompt = `You are an AI assistant for a maritime authority. Your task is to generate a single, fictional sample inspection report for a fishing vessel or gear. Provide realistic-sounding details for the fields.`;
-
-    const {output} = await ai.generate({
-        prompt,
-        model: 'googleai/gemini-2.0-flash',
-        output: {
-            schema: GenerateInspectionReportOutputSchema,
-        }
+export async function generateInspectionReport(): Promise<GenerateInspectionReportOutput> {
+    const model = genAI.getGenerativeModel({
+        model: "gemini-2.0-flash",
+        generationConfig: { responseMimeType: "application/json" },
     });
 
-    return output!;
-  }
-);
+    const prompt = `You are an AI assistant for a maritime authority. Your task is to generate a single, fictional sample inspection report for a fishing vessel or gear. Provide realistic-sounding details for the fields. Output a JSON object that conforms to this Zod schema: ${JSON.stringify(GenerateInspectionReportOutputSchema)}`;
 
-export async function generateInspectionReport(): Promise<GenerateInspectionReportOutput> {
-  return generationFlow();
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const text = response.text();
+
+    try {
+        const json = JSON.parse(text);
+        return GenerateInspectionReportOutputSchema.parse(json);
+    } catch (e) {
+        console.error("Failed to parse generated report:", text, e);
+        throw new Error("Failed to generate report. Please try again.");
+    }
 }
